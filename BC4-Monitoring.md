@@ -27,3 +27,20 @@ el14718   betatest    0.00000023283064    (null)      RUNNING   gpu:1     1000M 
 el14718   betatest    0.00000023283064    (null)      RUNNING   gpu:1     1000M       1-21:23:36
 el14718   betatest    0.00000023283064    (null)      RUNNING   gpu:1     1000M       1-21:23:06
 ```
+
+## Count number of GPUs currently in use
+
+```
+$ squeue --Format 'state,gres' -h  --partition gpu | grep 'RUNNING.*gpu' | sed 's/gpu://' | awk '{ s += $2 } END { print s }'
+52
+```
+
+## List nodes within GPU partition
+
+```
+$ sinfo -p gpu
+PARTITION AVAIL  TIMELIMIT  NODES  STATE NODELIST
+gpu          up 7-00:00:00      1   comp gpu16
+gpu          up 7-00:00:00     29    mix gpu[01,03-15,17-25,27-32]
+gpu          up 7-00:00:00      2   down gpu[02,26]
+```

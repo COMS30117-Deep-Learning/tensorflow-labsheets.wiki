@@ -28,6 +28,16 @@ el14718   betatest    0.00000023283064    (null)      RUNNING   gpu:1     1000M 
 el14718   betatest    0.00000023283064    (null)      RUNNING   gpu:1     1000M       1-21:23:06
 ```
 
+## Monitoring the queue of comsm0018 alone
+
+```
+$ squeue --Format 'username:10,account:12,priority,reservation:12,state:10,gres:10,minmemory:12,starttime,timeleft,' --sort='P,b,m' --partition gpu --account=comsm0018 
+USER      ACCOUNT     PRIORITY            RESERVATION STATE     GRES      MIN_MEMORY  START_TIME          TIME_LEFT
+nl11111   comsm0018   0.00001184595749    (null)      RUNNING   gpu:1     4G          2017-12-15T10:23:24 1:47:15
+sb11111   comsm0018   0.00001185410656    (null)      RUNNING   gpu:1     100G        2017-12-15T10:11:36 1:35:27
+nh11111   comsm0018   0.00001185038127    (null)      RUNNING   gpu:1     100G        2017-12-15T09:25:24 49:15
+```
+
 ## Count number of GPUs currently in use
 
 ```
